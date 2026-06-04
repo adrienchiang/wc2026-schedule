@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 FIFA 世界盃賽程 🏆</title>
+<style>
+  :root {
+    --navy:  #1F3864;
+    --blue:  #2E75B6;
+    --gold:  #FFD700;
+    --light: #f0f4f8;
+    --card:  #ffffff;
+    --text:  #1a1a2e;
+    --muted: #6c757d;
+    --radius: 10px;
+    --A:#FFE5E5; --B:#FFF3CD; --C:#D4EDDA; --D:#E5D5FF;
+    --E:#FFE5E5; --F:#FFF3CD; --G:#D4EDDA; --H:#E5D5FF;
+    --I:#FFE5E5; --J:#FFF3CD; --K:#D4EDDA; --L:#E5D5FF;
+    --Abdr:#e8a0a0; --Bbdr:#e8c96a; --Cbdr:#7ec89a; --Dbdr:#b09de0;
+    --Ebdr:#e8a0a0; --Fbdr:#e8c96a; --Gbdr:#7ec89a; --Hbdr:#b09de0;
+    --Ibdr:#e8a0a0; --Jbdr:#e8c96a; --Kbdr:#7ec89a; --Lbdr:#b09de0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "PingFang TC", "Noto Sans TC", Arial, sans-serif;
+         background: var(--light); color: var(--text); font-size: 15px; }
+
+  /* ── HEADER ── */
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+          color: #fff; text-align: center; padding: 22px 16px 16px; }
+  .hero h1 { font-size: 1.4rem; font-weight: 800; letter-spacing: .5px; }
+  .hero p  { font-size: .82rem; opacity: .8; margin-top: 4px; }
+
+  /* ── TABS ── */
+  .tabs { display: flex; background: var(--navy); position: sticky; top: 0; z-index: 100;
+          overflow-x: auto; scrollbar-width: none; border-bottom: 2px solid var(--gold); }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: 0 0 auto; padding: 11px 18px; color: rgba(255,255,255,.65);
+         font-size: .82rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+         border-bottom: 3px solid transparent; transition: all .2s; }
+  .tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* ── SECTIONS ── */
+  .section { display: none; padding: 12px 10px 80px; max-width: 680px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  /* ── DATE HEADER ── */
+  .date-header { background: var(--navy); color: #fff; border-radius: var(--radius);
+                 padding: 9px 14px; margin: 14px 0 8px; font-size: .9rem; font-weight: 700;
+                 display: flex; align-items: center; gap: 8px; }
+  .date-header span.cnt { background: var(--gold); color: var(--navy);
+                           border-radius: 20px; padding: 1px 9px; font-size: .75rem; }
+
+  /* ── GROUP HEADER ── */
+  .grp-header { border-radius: var(--radius); padding: 9px 14px; margin: 14px 0 6px;
+                font-size: .88rem; font-weight: 800; display: flex; align-items: center;
+                gap: 10px; }
+
+  /* ── MATCH CARD ── */
+  .match-card { background: var(--card); border-radius: var(--radius);
+                margin-bottom: 8px; padding: 12px 14px;
+                box-shadow: 0 1px 4px rgba(0,0,0,.08); border-left: 4px solid #ccc;
+                display: grid; grid-template-columns: 1fr auto 1fr;
+                align-items: center; gap: 6px; }
+  .match-card .team { font-weight: 700; font-size: .93rem; }
+  .match-card .team.home { text-align: right; }
+  .match-card .team.away { text-align: left; }
+  .match-card .mid { display: flex; flex-direction: column; align-items: center;
+                     gap: 2px; min-width: 56px; }
+  .match-card .vs   { font-size: .75rem; color: var(--muted); font-weight: 600; }
+  .match-card .time { font-size: .82rem; font-weight: 800; color: var(--navy); }
+  .match-card .meta { grid-column: 1 / -1; font-size: .73rem; color: var(--muted);
+                      text-align: center; margin-top: 4px; }
+  .match-card .badge { font-size: .65rem; font-weight: 700; background: var(--navy);
+                       color: #fff; border-radius: 4px; padding: 1px 5px; }
+  .match-no { font-size: .65rem; color: var(--muted); }
+
+  /* Group colour coding */
+  .grp-A { border-left-color: var(--Abdr); background: linear-gradient(90deg, #fff5f5, #fff); }
+  .grp-B { border-left-color: var(--Bbdr); background: linear-gradient(90deg, #fffbf0, #fff); }
+  .grp-C { border-left-color: var(--Cbdr); background: linear-gradient(90deg, #f0faf4, #fff); }
+  .grp-D { border-left-color: var(--Dbdr); background: linear-gradient(90deg, #f5f0ff, #fff); }
+  .grp-E { border-left-color: var(--Ebdr); background: linear-gradient(90deg, #fff5f5, #fff); }
+  .grp-F { border-left-color: var(--Fbdr); background: linear-gradient(90deg, #fffbf0, #fff); }
+  .grp-G { border-left-color: var(--Gbdr); background: linear-gradient(90deg, #f0faf4, #fff); }
+  .grp-H { border-left-color: var(--Hbdr); background: linear-gradient(90deg, #f5f0ff, #fff); }
+  .grp-I { border-left-color: var(--Ibdr); background: linear-gradient(90deg, #fff5f5, #fff); }
+  .grp-J { border-left-color: var(--Jbdr); background: linear-gradient(90deg, #fffbf0, #fff); }
+  .grp-K { border-left-color: var(--Kbdr); background: linear-gradient(90deg, #f0faf4, #fff); }
+  .grp-L { border-left-color: var(--Lbdr); background: linear-gradient(90deg, #f5f0ff, #fff); }
+
+  .grp-hdr-A,.grp-hdr-E,.grp-hdr-I { background:var(--A); border-left:4px solid var(--Abdr); }
+  .grp-hdr-B,.grp-hdr-F,.grp-hdr-J { background:var(--B); border-left:4px solid var(--Bbdr); }
+  .grp-hdr-C,.grp-hdr-G,.grp-hdr-K { background:var(--C); border-left:4px solid var(--Cbdr); }
+  .grp-hdr-D,.grp-hdr-H,.grp-hdr-L { background:var(--D); border-left:4px solid var(--Dbdr); }
+
+  /* ── KNOCKOUT CARDS ── */
+  .ko-stage-hdr { text-align: center; background: var(--blue); color: #fff;
+                  border-radius: var(--radius); padding: 8px 14px; margin: 14px 0 8px;
+                  font-weight: 800; font-size: .9rem; }
+  .ko-card { background: var(--card); border-radius: var(--radius); margin-bottom: 8px;
+             padding: 12px 14px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .ko-card.final { border: 2px solid var(--gold); }
+  .ko-card .ko-teams { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ko-card .ko-team { font-weight: 700; font-size: .9rem; text-align: center; flex: 1; }
+  .ko-card .ko-vs { font-size: .75rem; color: var(--muted); padding: 0 4px; }
+  .ko-card .ko-meta { font-size: .73rem; color: var(--muted); text-align: center;
+                       margin-top: 6px; display: flex; justify-content: center;
+                       gap: 10px; flex-wrap: wrap; }
+  .ko-card .ko-time { font-weight: 800; color: var(--navy); font-size: .85rem; }
+  .ko-card .ko-match { font-size: .65rem; color: var(--muted); }
+
+  /* colour per KO stage */
+  .ko-r32   { border-left: 4px solid #82c882; }
+  .ko-r16   { border-left: 4px solid #82b4e8; }
+  .ko-qf    { border-left: 4px solid #f0a050; }
+  .ko-sf    { border-left: 4px solid #c09ad0; }
+  .ko-third { border-left: 4px solid #e88080; }
+  .ko-final { border-left: 4px solid var(--gold); background: linear-gradient(135deg,#fffde7,#fff8e1); }
+
+  /* ── OVERVIEW CARDS ── */
+  .info-card { background: var(--card); border-radius: var(--radius); padding: 14px;
+               margin-bottom: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .info-card h3 { font-size: .8rem; color: var(--muted); text-transform: uppercase;
+                   letter-spacing: .5px; margin-bottom: 6px; }
+  .info-card p  { font-size: .9rem; font-weight: 600; line-height: 1.5; }
+  .phase-row { display: flex; justify-content: space-between; align-items: center;
+               padding: 7px 0; border-bottom: 1px solid #eee; font-size: .85rem; }
+  .phase-row:last-child { border-bottom: none; }
+  .phase-name { font-weight: 700; }
+  .phase-date { color: var(--muted); font-size: .78rem; }
+
+  /* ── GROUPS OVERVIEW ── */
+  .groups-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grp-box { border-radius: var(--radius); padding: 10px 12px;
+             box-shadow: 0 1px 4px rgba(0,0,0,.07); }
+  .grp-box h4 { font-size: .8rem; font-weight: 800; margin-bottom: 6px; }
+  .grp-box ul { list-style: none; }
+  .grp-box li { font-size: .78rem; padding: 2px 0; border-bottom: 1px solid rgba(0,0,0,.06); }
+  .grp-box li:last-child { border: none; }
+
+  /* ── VENUE LIST ── */
+  .venue-item { background: var(--card); border-radius: var(--radius); padding: 11px 14px;
+                margin-bottom: 7px; box-shadow: 0 1px 4px rgba(0,0,0,.07);
+                display: flex; justify-content: space-between; align-items: center; }
+  .venue-item .vname { font-weight: 700; font-size: .88rem; }
+  .venue-item .vcity { font-size: .75rem; color: var(--muted); }
+  .venue-item .vcap  { font-size: .75rem; color: var(--blue); font-weight: 600; }
+  .venue-final { border: 2px solid var(--gold); }
+
+  /* ── LEGEND ── */
+  .legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 14px; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: .72rem; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+
+  /* ── SAME-TIME badge ── */
+  .simultaneous { font-size: .62rem; background: #e53935; color: #fff;
+                  border-radius: 4px; padding: 1px 5px; margin-left: 4px; }
+  .section-note { font-size: .75rem; color: var(--muted); text-align: center;
+                  padding: 8px 0 4px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>🏆 2026 FIFA 世界盃賽程</h1>
+  <p>全部104場 · 香港時間（HKT / UTC+8）</p>
+</div>
+
+<div class="tabs" id="tabs">
+  <div class="tab active" onclick="showTab('date')">📅 按日期</div>
+  <div class="tab" onclick="showTab('group')">🗂 按小組</div>
+  <div class="tab" onclick="showTab('knockout')">⚔️ 淘汰賽</div>
+  <div class="tab" onclick="showTab('overview')">📋 總覽</div>
+  <div class="tab" onclick="showTab('venues')">🏟 場館</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!--  TAB 1 — 按日期                                                       -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<div id="tab-date" class="section active">
+<p class="section-note">小組賽72場 · 第三輪每組兩場<span class="simultaneous">同時開賽</span></p>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#e8a0a0"></div>小組A/E/I</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#e8c96a"></div>小組B/F/J</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#7ec89a"></div>小組C/G/K</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#b09de0"></div>小組D/H/L</div>
+</div>
+
+<div id="date-matches"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!--  TAB 2 — 按小組                                                       -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<div id="tab-group" class="section">
+<div id="group-matches"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!--  TAB 3 — 淘汰賽                                                       -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<div id="tab-knockout" class="section">
+<div id="knockout-matches"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!--  TAB 4 — 總覽                                                         -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<div id="tab-overview" class="section">
+  <div class="info-card">
+    <h3>賽事資料</h3>
+    <p>2026年FIFA世界盃<br>三國聯辦：美國、加拿大、墨西哥<br>48支球隊 · 12個小組 · 104場賽事</p>
+  </div>
+  <div class="info-card">
+    <h3>賽程階段</h3>
+    <div class="phase-row"><span class="phase-name">🟢 小組賽</span><span class="phase-date">6月12日 – 6月28日（港時）</span></div>
+    <div class="phase-row"><span class="phase-name">⚔️ 32強</span><span class="phase-date">6月29日 – 7月4日（港時）</span></div>
+    <div class="phase-row"><span class="phase-name">⚔️ 16強</span><span class="phase-date">7月5日 – 7月8日（港時）</span></div>
+    <div class="phase-row"><span class="phase-name">⚔️ 八強</span><span class="phase-date">7月10日 – 7月12日（港時）</span></div>
+    <div class="phase-row"><span class="phase-name">⚔️ 四強</span><span class="phase-date">7月15日 – 7月16日（港時）</span></div>
+    <div class="phase-row"><span class="phase-name">🥉 季軍賽</span><span class="phase-date">7月19日 05:00（港時）</span></div>
+    <div class="phase-row"><span class="phase-name">🏆 決賽</span><span class="phase-date">7月20日 03:00（港時）</span></div>
+  </div>
+  <div class="info-card">
+    <h3>晉級制度</h3>
+    <p>每組首名 + 次名（共24隊）<br>+ 最佳8支第三名 → 合共32強</p>
+  </div>
+  <div class="info-card">
+    <h3>開幕戰</h3>
+    <p>墨西哥 vs 南非<br>阿茲台克球場，墨西哥城<br>🕒 港時 6月12日 03:00</p>
+  </div>
+  <div class="info-card">
+    <h3>決賽</h3>
+    <p>美都人球場，新澤西州（紐約）<br>🕒 港時 7月20日 03:00</p>
+  </div>
+  <div class="info-card">
+    <h3>12個分組</h3>
+    <div class="groups-grid" id="groups-grid"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!--  TAB 5 — 場館                                                         -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<div id="tab-venues" class="section">
+<div id="venue-list"></div>
+</div>
+
+<script>
+// ── DATA ─────────────────────────────────────────────────────────────────────
+
+const groupStage = [
+  // [no, hkt_date, hkt_time, group, home, away, venue, city, simultaneous?]
+  [1, "6月12日","03:00","A","墨西哥","南非","阿茲台克球場","墨西哥城",false],
+  [2, "6月12日","10:00","A","南韓","捷克","阿克隆球場","瓜達拉哈拉",false],
+  [7, "6月13日","03:00","B","加拿大","波士尼亞及黑塞哥維那","BMO球場","多倫多",false],
+  [19,"6月13日","09:00","D","美國","巴拉圭","SoFi球場","洛杉磯",false],
+  [8, "6月14日","03:00","B","卡塔爾","瑞士","李維球場","舊金山灣區",false],
+  [13,"6月14日","06:00","C","巴西","摩洛哥","美都人球場","東盧瑟福/紐約",false],
+  [14,"6月14日","09:00","C","海地","蘇格蘭","吉列球場","波士頓",false],
+  [20,"6月14日","12:00","D","澳洲","土耳其","BC廣場","溫哥華",false],
+  [25,"6月15日","01:00","E","德國","庫拉索","NRG球場","休斯頓",false],
+  [31,"6月15日","04:00","F","荷蘭","日本","AT&T球場","達拉斯",false],
+  [26,"6月15日","07:00","E","科特迪瓦","厄瓜多爾","林肯金融球場","費城",false],
+  [32,"6月15日","10:00","F","瑞典","突尼斯","BBVA球場","蒙特雷",false],
+  [43,"6月16日","00:00","H","西班牙","佛得角","賓士體育場","亞特蘭大",false],
+  [37,"6月16日","03:00","G","比利時","埃及","路斯球場","西雅圖",false],
+  [44,"6月16日","06:00","H","沙烏地阿拉伯","烏拉圭","硬石球場","邁阿密",false],
+  [38,"6月16日","09:00","G","伊朗","紐西蘭","SoFi球場","洛杉磯",false],
+  [49,"6月17日","03:00","I","法國","塞內加爾","美都人球場","東盧瑟福/紐約",false],
+  [50,"6月17日","06:00","I","伊拉克","挪威","吉列球場","波士頓",false],
+  [55,"6月17日","09:00","J","阿根廷","阿爾及利亞","箭頭球場","堪薩斯城",false],
+  [56,"6月17日","12:00","J","奧地利","約旦","李維球場","舊金山灣區",false],
+  [61,"6月18日","01:00","K","葡萄牙","剛果民主共和國","NRG球場","休斯頓",false],
+  [67,"6月18日","04:00","L","英格蘭","克羅地亞","AT&T球場","達拉斯",false],
+  [68,"6月18日","07:00","L","加納","巴拿馬","BMO球場","多倫多",false],
+  [62,"6月18日","10:00","K","烏茲別克","哥倫比亞","阿茲台克球場","墨西哥城",false],
+  [3, "6月19日","00:00","A","捷克","南非","賓士體育場","亞特蘭大",false],
+  [9, "6月19日","03:00","B","瑞士","波士尼亞及黑塞哥維那","SoFi球場","洛杉磯",false],
+  [10,"6月19日","06:00","B","加拿大","卡塔爾","BC廣場","溫哥華",false],
+  [4, "6月19日","09:00","A","墨西哥","南韓","阿克隆球場","瓜達拉哈拉",false],
+  [21,"6月20日","03:00","D","美國","澳洲","路斯球場","西雅圖",false],
+  [15,"6月20日","06:00","C","蘇格蘭","摩洛哥","吉列球場","波士頓",false],
+  [16,"6月20日","09:00","C","巴西","海地","林肯金融球場","費城",false],
+  [22,"6月20日","12:00","D","土耳其","巴拉圭","李維球場","舊金山灣區",false],
+  [33,"6月21日","01:00","F","荷蘭","瑞典","NRG球場","休斯頓",false],
+  [27,"6月21日","04:00","E","德國","科特迪瓦","BMO球場","多倫多",false],
+  [28,"6月21日","08:00","E","厄瓜多爾","庫拉索","箭頭球場","堪薩斯城",false],
+  [34,"6月21日","12:00","F","突尼斯","日本","BBVA球場","蒙特雷",false],
+  [45,"6月22日","00:00","H","西班牙","沙烏地阿拉伯","賓士體育場","亞特蘭大",false],
+  [39,"6月22日","03:00","G","比利時","伊朗","SoFi球場","洛杉磯",false],
+  [46,"6月22日","06:00","H","烏拉圭","佛得角","硬石球場","邁阿密",false],
+  [40,"6月22日","09:00","G","紐西蘭","埃及","BC廣場","溫哥華",false],
+  [57,"6月23日","01:00","J","阿根廷","奧地利","AT&T球場","達拉斯",false],
+  [51,"6月23日","05:00","I","法國","伊拉克","林肯金融球場","費城",false],
+  [52,"6月23日","08:00","I","挪威","塞內加爾","美都人球場","東盧瑟福/紐約",false],
+  [58,"6月23日","11:00","J","約旦","阿爾及利亞","李維球場","舊金山灣區",false],
+  [63,"6月24日","01:00","K","葡萄牙","烏茲別克","NRG球場","休斯頓",false],
+  [69,"6月24日","04:00","L","英格蘭","加納","吉列球場","波士頓",false],
+  [70,"6月24日","07:00","L","巴拿馬","克羅地亞","BMO球場","多倫多",false],
+  [64,"6月24日","10:00","K","哥倫比亞","剛果民主共和國","阿克隆球場","瓜達拉哈拉",false],
+  [11,"6月25日","03:00","B","瑞士","加拿大","BC廣場","溫哥華",true],
+  [12,"6月25日","03:00","B","波士尼亞及黑塞哥維那","卡塔爾","路斯球場","西雅圖",true],
+  [17,"6月25日","06:00","C","蘇格蘭","巴西","硬石球場","邁阿密",true],
+  [18,"6月25日","06:00","C","摩洛哥","海地","賓士體育場","亞特蘭大",true],
+  [5, "6月25日","09:00","A","捷克","墨西哥","阿茲台克球場","墨西哥城",true],
+  [6, "6月25日","09:00","A","南非","南韓","BBVA球場","蒙特雷",true],
+  [29,"6月26日","04:00","E","厄瓜多爾","德國","美都人球場","東盧瑟福/紐約",true],
+  [30,"6月26日","04:00","E","庫拉索","科特迪瓦","林肯金融球場","費城",true],
+  [35,"6月26日","07:00","F","日本","瑞典","AT&T球場","達拉斯",true],
+  [36,"6月26日","07:00","F","突尼斯","荷蘭","箭頭球場","堪薩斯城",true],
+  [23,"6月26日","10:00","D","土耳其","美國","SoFi球場","洛杉磯",true],
+  [24,"6月26日","10:00","D","巴拉圭","澳洲","李維球場","舊金山灣區",true],
+  [53,"6月27日","03:00","I","挪威","法國","吉列球場","波士頓",true],
+  [54,"6月27日","03:00","I","塞內加爾","伊拉克","BMO球場","多倫多",true],
+  [47,"6月27日","08:00","H","佛得角","沙烏地阿拉伯","NRG球場","休斯頓",true],
+  [48,"6月27日","08:00","H","烏拉圭","西班牙","阿克隆球場","瓜達拉哈拉",true],
+  [41,"6月27日","11:00","G","埃及","伊朗","路斯球場","西雅圖",true],
+  [42,"6月27日","11:00","G","紐西蘭","比利時","BC廣場","溫哥華",true],
+  [71,"6月28日","05:00","L","巴拿馬","英格蘭","美都人球場","東盧瑟福/紐約",true],
+  [72,"6月28日","05:00","L","克羅地亞","加納","林肯金融球場","費城",true],
+  [65,"6月28日","07:30","K","哥倫比亞","葡萄牙","硬石球場","邁阿密",true],
+  [66,"6月28日","07:30","K","剛果民主共和國","烏茲別克","賓士體育場","亞特蘭大",true],
+  [59,"6月28日","10:00","J","阿爾及利亞","奧地利","箭頭球場","堪薩斯城",true],
+  [60,"6月28日","10:00","J","約旦","阿根廷","AT&T球場","達拉斯",true],
+];
+
+const groupInfo = {
+  A:{teams:["墨西哥","南非","南韓","捷克"]},
+  B:{teams:["加拿大","波士尼亞及黑塞哥維那","卡塔爾","瑞士"]},
+  C:{teams:["巴西","摩洛哥","海地","蘇格蘭"]},
+  D:{teams:["美國","巴拉圭","澳洲","土耳其"]},
+  E:{teams:["德國","庫拉索","科特迪瓦","厄瓜多爾"]},
+  F:{teams:["荷蘭","日本","瑞典","突尼斯"]},
+  G:{teams:["比利時","埃及","伊朗","紐西蘭"]},
+  H:{teams:["西班牙","佛得角","沙烏地阿拉伯","烏拉圭"]},
+  I:{teams:["法國","塞內加爾","伊拉克","挪威"]},
+  J:{teams:["阿根廷","阿爾及利亞","奧地利","約旦"]},
+  K:{teams:["葡萄牙","剛果民主共和國","烏茲別克","哥倫比亞"]},
+  L:{teams:["英格蘭","克羅地亞","加納","巴拿馬"]},
+};
+
+const knockout = [
+  {stage:"32強",cls:"ko-r32",no:73, date:"6月29日",time:"03:00",home:"待定",away:"待定",venue:"SoFi球場",city:"洛杉磯"},
+  {stage:"32強",cls:"ko-r32",no:76, date:"6月30日",time:"01:00",home:"待定",away:"待定",venue:"NRG球場",city:"休斯頓"},
+  {stage:"32強",cls:"ko-r32",no:74, date:"6月30日",time:"04:30",home:"待定",away:"待定",venue:"吉列球場",city:"波士頓"},
+  {stage:"32強",cls:"ko-r32",no:75, date:"6月30日",time:"09:00",home:"待定",away:"待定",venue:"BBVA球場",city:"蒙特雷"},
+  {stage:"32強",cls:"ko-r32",no:78, date:"7月1日", time:"01:00",home:"待定",away:"待定",venue:"AT&T球場",city:"達拉斯"},
+  {stage:"32強",cls:"ko-r32",no:77, date:"7月1日", time:"05:00",home:"待定",away:"待定",venue:"美都人球場",city:"東盧瑟福/紐約"},
+  {stage:"32強",cls:"ko-r32",no:79, date:"7月1日", time:"09:00",home:"待定",away:"待定",venue:"阿茲台克球場",city:"墨西哥城"},
+  {stage:"32強",cls:"ko-r32",no:80, date:"7月2日", time:"00:00",home:"待定",away:"待定",venue:"賓士體育場",city:"亞特蘭大"},
+  {stage:"32強",cls:"ko-r32",no:82, date:"7月2日", time:"04:00",home:"待定",away:"待定",venue:"路斯球場",city:"西雅圖"},
+  {stage:"32強",cls:"ko-r32",no:81, date:"7月2日", time:"08:00",home:"待定",away:"待定",venue:"李維球場",city:"舊金山灣區"},
+  {stage:"32強",cls:"ko-r32",no:84, date:"7月3日", time:"03:00",home:"待定",away:"待定",venue:"SoFi球場",city:"洛杉磯"},
+  {stage:"32強",cls:"ko-r32",no:83, date:"7月3日", time:"07:00",home:"待定",away:"待定",venue:"BMO球場",city:"多倫多"},
+  {stage:"32強",cls:"ko-r32",no:85, date:"7月3日", time:"11:00",home:"待定",away:"待定",venue:"BC廣場",city:"溫哥華"},
+  {stage:"32強",cls:"ko-r32",no:88, date:"7月4日", time:"02:00",home:"待定",away:"待定",venue:"AT&T球場",city:"達拉斯"},
+  {stage:"32強",cls:"ko-r32",no:86, date:"7月4日", time:"06:00",home:"待定",away:"待定",venue:"硬石球場",city:"邁阿密"},
+  {stage:"32強",cls:"ko-r32",no:87, date:"7月4日", time:"09:30",home:"待定",away:"待定",venue:"箭頭球場",city:"堪薩斯城"},
+  {stage:"16強",cls:"ko-r16",no:90, date:"7月5日", time:"01:00",home:"待定",away:"待定",venue:"NRG球場",city:"休斯頓"},
+  {stage:"16強",cls:"ko-r16",no:89, date:"7月5日", time:"05:00",home:"待定",away:"待定",venue:"林肯金融球場",city:"費城"},
+  {stage:"16強",cls:"ko-r16",no:91, date:"7月6日", time:"04:00",home:"待定",away:"待定",venue:"美都人球場",city:"東盧瑟福/紐約"},
+  {stage:"16強",cls:"ko-r16",no:92, date:"7月6日", time:"08:00",home:"待定",away:"待定",venue:"阿茲台克球場",city:"墨西哥城"},
+  {stage:"16強",cls:"ko-r16",no:93, date:"7月7日", time:"03:00",home:"待定",away:"待定",venue:"AT&T球場",city:"達拉斯"},
+  {stage:"16強",cls:"ko-r16",no:94, date:"7月7日", time:"08:00",home:"待定",away:"待定",venue:"路斯球場",city:"西雅圖"},
+  {stage:"16強",cls:"ko-r16",no:95, date:"7月8日", time:"00:00",home:"待定",away:"待定",venue:"賓士體育場",city:"亞特蘭大"},
+  {stage:"16強",cls:"ko-r16",no:96, date:"7月8日", time:"04:00",home:"待定",away:"待定",venue:"BC廣場",city:"溫哥華"},
+  {stage:"八強",cls:"ko-qf", no:97, date:"7月10日",time:"04:00",home:"待定",away:"待定",venue:"吉列球場",city:"波士頓"},
+  {stage:"八強",cls:"ko-qf", no:98, date:"7月11日",time:"03:00",home:"待定",away:"待定",venue:"SoFi球場",city:"洛杉磯"},
+  {stage:"八強",cls:"ko-qf", no:99, date:"7月12日",time:"05:00",home:"待定",away:"待定",venue:"硬石球場",city:"邁阿密"},
+  {stage:"八強",cls:"ko-qf", no:100,date:"7月12日",time:"09:00",home:"待定",away:"待定",venue:"箭頭球場",city:"堪薩斯城"},
+  {stage:"四強",cls:"ko-sf", no:101,date:"7月15日",time:"03:00",home:"待定",away:"待定",venue:"AT&T球場",city:"達拉斯"},
+  {stage:"四強",cls:"ko-sf", no:102,date:"7月16日",time:"03:00",home:"待定",away:"待定",venue:"賓士體育場",city:"亞特蘭大"},
+  {stage:"季軍賽",cls:"ko-third",no:103,date:"7月19日",time:"05:00",home:"待定",away:"待定",venue:"硬石球場",city:"邁阿密"},
+  {stage:"決賽",cls:"ko-final", no:104,date:"7月20日",time:"03:00",home:"四強勝者(1)",away:"四強勝者(2)",venue:"★ 美都人球場",city:"東盧瑟福/紐約"},
+];
+
+const venues = [
+  {name:"阿茲台克球場",city:"墨西哥城",country:"墨西哥",cap:"87,500",final:false},
+  {name:"阿克隆球場",city:"瓜達拉哈拉",country:"墨西哥",cap:"49,850",final:false},
+  {name:"BBVA球場",city:"蒙特雷",country:"墨西哥",cap:"53,500",final:false},
+  {name:"BMO球場",city:"多倫多",country:"加拿大",cap:"45,000",final:false},
+  {name:"BC廣場",city:"溫哥華",country:"加拿大",cap:"54,500",final:false},
+  {name:"寶爾廣場球場",city:"埃德蒙頓",country:"加拿大",cap:"56,000",final:false},
+  {name:"SoFi球場",city:"洛杉磯",country:"美國",cap:"70,240",final:false},
+  {name:"李維球場",city:"舊金山灣區",country:"美國",cap:"68,500",final:false},
+  {name:"路斯球場",city:"西雅圖",country:"美國",cap:"68,740",final:false},
+  {name:"箭頭球場",city:"堪薩斯城",country:"美國",cap:"76,416",final:false},
+  {name:"AT&T球場",city:"達拉斯",country:"美國",cap:"80,000",final:false},
+  {name:"NRG球場",city:"休斯頓",country:"美國",cap:"72,220",final:false},
+  {name:"賓士體育場",city:"亞特蘭大",country:"美國",cap:"71,000",final:false},
+  {name:"硬石球場",city:"邁阿密",country:"美國",cap:"65,326",final:false},
+  {name:"林肯金融球場",city:"費城",country:"美國",cap:"69,800",final:false},
+  {name:"吉列球場",city:"波士頓",country:"美國",cap:"65,878",final:false},
+  {name:"🏆 美都人球場（決賽）",city:"東盧瑟福/紐約",country:"美國",cap:"82,500",final:true},
+];
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+
+function matchCard(m, showGroup) {
+  const sim = m[8] ? `<span class="simultaneous">同時開賽</span>` : "";
+  const grpBadge = showGroup ? `<span class="badge">小組${m[3]}</span> ` : "";
+  return `
+  <div class="match-card grp-${m[3]}">
+    <div class="team home">${m[4]}</div>
+    <div class="mid">
+      <div class="time">${m[2]}</div>
+      <div class="vs">VS${sim}</div>
+      <div class="match-no">#${m[0]}</div>
+    </div>
+    <div class="team away">${m[5]}</div>
+    <div class="meta">${grpBadge}📍 ${m[7]} · ${m[6]}</div>
+  </div>`;
+}
+
+// TAB 1 — by date
+(function buildDate() {
+  let html = "", curDate = "";
+  groupStage.forEach(m => {
+    if (m[1] !== curDate) {
+      const cnt = groupStage.filter(x => x[1] === m[1]).length;
+      html += `<div class="date-header">📅 ${m[1]}<span class="cnt">${cnt}場</span></div>`;
+      curDate = m[1];
+    }
+    html += matchCard(m, true);
+  });
+  document.getElementById("date-matches").innerHTML = html;
+})();
+
+// TAB 2 — by group
+(function buildGroup() {
+  const grpColors = {
+    A:"grp-hdr-A",B:"grp-hdr-B",C:"grp-hdr-C",D:"grp-hdr-D",
+    E:"grp-hdr-E",F:"grp-hdr-F",G:"grp-hdr-G",H:"grp-hdr-H",
+    I:"grp-hdr-I",J:"grp-hdr-J",K:"grp-hdr-K",L:"grp-hdr-L",
+  };
+  let html = "";
+  "ABCDEFGHIJKL".split("").forEach(g => {
+    const matches = groupStage.filter(m => m[3] === g);
+    const teams = groupInfo[g].teams.join(" · ");
+    html += `<div class="grp-header ${grpColors[g]}">🏅 小組${g} <small style="font-weight:400;font-size:.75rem">${teams}</small></div>`;
+    matches.forEach(m => { html += matchCard(m, false); });
+  });
+  document.getElementById("group-matches").innerHTML = html;
+})();
+
+// TAB 3 — knockout
+(function buildKnockout() {
+  const stageNames = {
+    "32強":"⚔️ 32強（Round of 32）",
+    "16強":"⚔️ 16強（Round of 16）",
+    "八強":"⚔️ 八強（Quarter-finals）",
+    "四強":"⚔️ 四強（Semi-finals）",
+    "季軍賽":"🥉 季軍賽（Third Place）",
+    "決賽":"🏆 決賽（Final）",
+  };
+  let html = `<p class="section-note">淘汰賽對陣待小組賽成績確定後公佈</p>`;
+  let curStage = "";
+  knockout.forEach(m => {
+    if (m.stage !== curStage) {
+      html += `<div class="ko-stage-hdr">${stageNames[m.stage]}</div>`;
+      curStage = m.stage;
+    }
+    const isFinal = m.stage === "決賽";
+    html += `
+    <div class="ko-card ${m.cls}${isFinal?' final':''}">
+      <div class="ko-teams">
+        <div class="ko-team">${m.home}</div>
+        <div class="ko-vs">VS</div>
+        <div class="ko-team">${m.away}</div>
+      </div>
+      <div class="ko-meta">
+        <span class="ko-time">🕒 ${m.date} ${m.time}</span>
+        <span>📍 ${m.city}</span>
+        <span>${m.venue}</span>
+        <span class="ko-match">場次#${m.no}</span>
+      </div>
+    </div>`;
+  });
+  document.getElementById("knockout-matches").innerHTML = html;
+})();
+
+// TAB 4 — groups grid in overview
+(function buildGroupsGrid() {
+  const cols = {
+    A:"grp-hdr-A",B:"grp-hdr-B",C:"grp-hdr-C",D:"grp-hdr-D",
+    E:"grp-hdr-E",F:"grp-hdr-F",G:"grp-hdr-G",H:"grp-hdr-H",
+    I:"grp-hdr-I",J:"grp-hdr-J",K:"grp-hdr-K",L:"grp-hdr-L",
+  };
+  let html = "";
+  "ABCDEFGHIJKL".split("").forEach(g => {
+    const li = groupInfo[g].teams.map(t => `<li>${t}</li>`).join("");
+    html += `<div class="grp-box ${cols[g]}"><h4>小組${g}</h4><ul>${li}</ul></div>`;
+  });
+  document.getElementById("groups-grid").innerHTML = html;
+})();
+
+// TAB 5 — venues
+(function buildVenues() {
+  let html = "";
+  venues.forEach(v => {
+    html += `
+    <div class="venue-item${v.final?' venue-final':''}">
+      <div>
+        <div class="vname">${v.name}</div>
+        <div class="vcity">${v.city} · ${v.country}</div>
+      </div>
+      <div class="vcap">👥 ${v.cap}</div>
+    </div>`;
+  });
+  document.getElementById("venue-list").innerHTML = html;
+})();
+
+// ── TAB SWITCHING ─────────────────────────────────────────────────────────────
+function showTab(id) {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  document.getElementById("tab-"+id).classList.add("active");
+  event.currentTarget.classList.add("active");
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
